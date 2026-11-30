@@ -1,0 +1,13 @@
+:root {
+  --zp-ink: #14243a;
+  --zp-paper: #faf9f6;
+  --zp-surface: #fff;
+  --zp-action: #2454b8;
+  --zp-action-hover: #1c438f;
+  --zp-action-soft: #eaf0fc;
+  --zp-brass: #a98452;
+  --zp-border: #e0e5ee;
+  --zp-control-border: #8190a7;
+  --zp-muted: #536179;
+  --zp-shadow: 0 2px 4px #14243a0d, 0 12px 28px #14243a06;
+}

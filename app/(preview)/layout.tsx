@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { DemoAuthGate } from '@/components/demo-auth';
 import { SchoolRecordsProvider } from '@/components/school-records';
+import './presentation.css';
 
 export default function PreviewLayout({
   children,

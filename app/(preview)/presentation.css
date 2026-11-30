@@ -1,0 +1,172 @@
+/* Match the shared workspace palette in the reference tools. */
+.auth-shell,
+.portal,
+.suite {
+  --navy: var(--zp-ink);
+  --navy2: var(--zp-action);
+  --preview-paper: var(--zp-paper);
+  --preview-line: var(--zp-border);
+  --preview-shadow: var(--zp-shadow);
+  background: var(--preview-paper);
+  color: var(--navy);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+.auth-frame,
+.portal .block,
+.portal .stats,
+.suite .role-panel,
+.suite .role-metrics > div {
+  border-color: var(--preview-line);
+  border-radius: 13px;
+  box-shadow: var(--preview-shadow);
+}
+.auth-frame {
+  overflow: hidden;
+  border-radius: 20px;
+}
+.auth-identity {
+  background:
+    radial-gradient(ellipse at 100% 100%, #294778, transparent 75%),
+    var(--zp-ink);
+}
+.auth-identity:after {
+  display: none;
+}
+.auth-identity h1 {
+  font-family: inherit;
+  letter-spacing: -0.045em;
+  font-weight: 650;
+}
+.auth-seal {
+  border-radius: 14px;
+  color: #b9ceff;
+  background: #b8cfff1a;
+}
+.auth-marathi {
+  color: #b9ceff;
+}
+.auth-panel-head h2 {
+  font-size: 29px;
+  letter-spacing: -0.035em;
+}
+.auth-panel form > label {
+  font-size: 12px;
+}
+.auth-field {
+  border-color: var(--zp-control-border);
+  border-radius: 8px;
+}
+.auth-field input,
+.auth-field select {
+  font-size: 13px;
+}
+.auth-field:focus-within {
+  border-color: var(--zp-action);
+  box-shadow: 0 0 0 3px #2454b820;
+}
+.auth-submit {
+  border-radius: 8px;
+  background: var(--zp-action);
+  font-size: 13px;
+}
+.auth-submit:hover {
+  background: var(--zp-action-hover);
+}
+
+.portal .masthead,
+.suite .suite-head {
+  border-bottom-color: var(--preview-line);
+}
+.portal .side,
+.suite .suite-launcher {
+  background: #f0f3f9;
+  border-color: var(--preview-line);
+}
+.portal .side > button:not(.close),
+.suite .suite-nav-item {
+  border-radius: 7px;
+}
+.portal .side > button.active,
+.suite .suite-nav-item.active {
+  background: var(--zp-action-soft);
+  color: var(--zp-action);
+}
+.portal .page-head,
+.suite .role-page-head {
+  align-items: center;
+  background: var(--zp-surface);
+  border: 1px solid var(--preview-line);
+  border-inline-start: 3px solid var(--zp-action);
+  border-radius: 13px;
+  padding: 13px 17px;
+  margin-bottom: 16px;
+}
+.portal .page-head h1,
+.suite .role-page-head h1 {
+  font-size: clamp(20px, 2.3vw, 28px);
+  letter-spacing: -0.04em;
+  margin-block: 4px;
+}
+.portal .block-head h2,
+.suite .role-panel > header h2 {
+  font-size: 14px;
+}
+.portal .stat strong,
+.suite .role-metrics strong {
+  font:
+    650 26px/1.2 var(--font-geist-sans),
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+.portal .table-scroll th,
+.suite .role-table-head {
+  background: #edf2fa;
+  color: #3c5070;
+}
+.portal .table-scroll td {
+  font-size: 11px;
+}
+.portal .table-scroll td strong {
+  font-size: inherit;
+}
+.portal .outline,
+.portal .block-head button {
+  border-radius: 7px;
+  border-color: #c5d0e2;
+}
+.portal :focus-visible,
+.suite :focus-visible,
+.auth-shell :focus-visible {
+  outline: 2px solid var(--zp-action);
+  outline-offset: 2px;
+}
+@media (max-width: 650px) {
+  .portal .page-head,
+  .suite .role-page-head {
+    padding: 11px 13px;
+    gap: 8px;
+    align-items: flex-start;
+  }
+}
+.suite .role-top {
+  background: var(--zp-ink);
+}
+.suite .role-top .role-select > span {
+  color: #d6e1f4;
+}
+.portal .my-work-counts,
+.suite .my-work-counts {
+  background: #f2f5fb;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.portal .my-work-links > *,
+.suite .my-work-links > *,
+.portal .my-work .block,
+.suite .my-work .role-panel {
+  border-color: var(--preview-line);
+  border-radius: 11px;
+  box-shadow: var(--preview-shadow);
+}

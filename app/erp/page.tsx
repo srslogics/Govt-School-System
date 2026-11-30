@@ -4,6 +4,7 @@ import './interface.css';
 import './compact-preview.css';
 import './workbench.css';
 import './auth.css';
+import './presentation.css';
 
 export const dynamic = 'force-dynamic';
 

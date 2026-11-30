@@ -156,14 +156,41 @@ export function ErpWorkspace({ initial }: { initial: Initial }) {
                 </a>
               </div>
             </header>
-            <div className="erp-auth-main">
+            <div className="erp-auth-stage">
+              <aside
+                className="erp-auth-intro"
+                aria-labelledby="erp-auth-intro-title"
+              >
+                <div className="erp-auth-intro-inner">
+                  <p className="erp-auth-intro-label">Education Department</p>
+                  <h2 id="erp-auth-intro-title">School management workspace</h2>
+                  <p className="erp-auth-intro-summary">
+                    School records, academic progress and district oversight in
+                    one place.
+                  </p>
+                  <ul className="erp-auth-capabilities">
+                    <li>
+                      <Building2 size={17} aria-hidden="true" /> School
+                      administration
+                    </li>
+                    <li>
+                      <BookOpen size={17} aria-hidden="true" /> Learning and
+                      assessment
+                    </li>
+                    <li>
+                      <LayoutDashboard size={17} aria-hidden="true" /> District
+                      reporting
+                    </li>
+                  </ul>
+                </div>
+              </aside>
               <section
-                className="erp-auth-panel"
+                className="erp-auth-main"
                 aria-labelledby="erp-sign-in-title"
               >
                 <div className="erp-auth-heading">
                   <h1 id="erp-sign-in-title">Sign in</h1>
-                  <p>Enter your account details to access the ERP.</p>
+                  <p>Choose your workspace and enter your credentials.</p>
                 </div>
                 {!unavailable && (
                   <div className="erp-auth-workspace">
@@ -234,33 +261,6 @@ export function ErpWorkspace({ initial }: { initial: Initial }) {
                   Access is limited to your assigned role and schools.
                 </p>
               </section>
-              <aside
-                className="erp-auth-context"
-                aria-label="About the school management platform"
-              >
-                <span className="erp-auth-context-label">
-                  Zilla Parishad, Nagpur
-                </span>
-                <h2>School operations</h2>
-                <p>
-                  Student records, daily administration and reporting for
-                  schools and education offices.
-                </p>
-                <dl>
-                  <div>
-                    <dt>Administration</dt>
-                    <dd>Attendance, admissions, staff and school resources.</dd>
-                  </div>
-                  <div>
-                    <dt>Academics</dt>
-                    <dd>Assignments, assessments and student progress.</dd>
-                  </div>
-                  <div>
-                    <dt>Department oversight</dt>
-                    <dd>School reports, inspections and follow-up.</dd>
-                  </div>
-                </dl>
-              </aside>
             </div>
             <footer className="erp-auth-footer">
               <a
@@ -468,6 +468,21 @@ function SignedWorkspace({
           : tab === 'register'
             ? 'Mark the register, submit for review and keep every correction on record.'
             : 'Attendance totals, register submissions and review status.';
+  const dateInHeader = tab === 'portal' || tab === 'oversight';
+  const dateFilter = (
+    <label className={dateInHeader ? 'erp-heading-date' : undefined}>
+      Date
+      <input
+        type="date"
+        required
+        value={date}
+        max={workspace.date}
+        onChange={(event) => {
+          if (event.target.value) setDate(event.target.value);
+        }}
+      />
+    </label>
+  );
   return (
     <div className="erp-layout erp-workbench">
       <a className="erp-skip-link" href="#erp-workspace-content">
@@ -699,61 +714,52 @@ function SignedWorkspace({
               <h1>{title}</h1>
               <span>{description}</span>
             </div>
-            <div className="erp-date-stamp">
-              <CalendarDays size={16} />
-              {new Intl.DateTimeFormat('en-IN', {
-                day: 'numeric',
-                month: 'short',
-                year: 'numeric',
-                timeZone: 'Asia/Kolkata',
-              }).format(new Date(workspace.date + 'T00:00:00+05:30'))}
-            </div>
+            {dateInHeader ? (
+              dateFilter
+            ) : (
+              <div className="erp-date-stamp">
+                <CalendarDays size={16} />
+                {new Intl.DateTimeFormat('en-IN', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                  timeZone: 'Asia/Kolkata',
+                }).format(new Date(workspace.date + 'T00:00:00+05:30'))}
+              </div>
+            )}
           </header>
           {error && (
             <p className="erp-error" role="alert">
               {error}
             </p>
           )}
-          {tab !== 'setup' && (
+          {tab !== 'setup' && !dateInHeader && (
             <div className="erp-filters">
-              {tab !== 'portal' && tab !== 'oversight' && (
-                <label>
-                  School
-                  <select
-                    value={schoolId}
-                    onChange={(event) => {
-                      setSchoolId(event.target.value);
-                      setClassId('');
-                      setBadLink(false);
-                    }}
-                  >
-                    {(account.role === 'officer' ||
-                      account.role === 'commissioner') && (
-                      <option value="">All schools in scope</option>
-                    )}
-                    {!schools.length && canRegister && (
-                      <option value="">No school assigned</option>
-                    )}
-                    {schools.map((row) => (
-                      <option key={row.id} value={row.id}>
-                        {row.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
               <label>
-                Date
-                <input
-                  type="date"
-                  required
-                  value={date}
-                  max={workspace.date}
+                School
+                <select
+                  value={schoolId}
                   onChange={(event) => {
-                    if (event.target.value) setDate(event.target.value);
+                    setSchoolId(event.target.value);
+                    setClassId('');
+                    setBadLink(false);
                   }}
-                />
+                >
+                  {(account.role === 'officer' ||
+                    account.role === 'commissioner') && (
+                    <option value="">All schools in scope</option>
+                  )}
+                  {!schools.length && canRegister && (
+                    <option value="">No school assigned</option>
+                  )}
+                  {schools.map((row) => (
+                    <option key={row.id} value={row.id}>
+                      {row.name}
+                    </option>
+                  ))}
+                </select>
               </label>
+              {dateFilter}
               {tab === 'register' && (
                 <label>
                   Class and section

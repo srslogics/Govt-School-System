@@ -1,4 +1,3 @@
-/* Account access: a restrained application sign-in, shared by every ERP role. */
 .erp-shell .erp-auth-page {
   min-height: 100dvh;
   display: flex;
@@ -6,284 +5,203 @@
   background: var(--erp-paper);
 }
 .erp-auth-masthead {
-  background: #fff;
+  background: var(--zp-surface);
   border-bottom: 1px solid var(--erp-line);
 }
-.erp-auth-masthead-inner {
+.erp-auth-masthead-inner,
+.erp-auth-footer {
+  width: 100%;
   max-width: 1160px;
-  min-height: 72px;
-  margin: 0 auto;
-  padding: 14px 32px;
+  margin-inline: auto;
+  padding-inline: 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
 }
-.erp-shell .erp-auth-masthead .erp-brand {
+.erp-auth-masthead-inner {
+  min-height: 72px;
+  padding-block: 14px;
+  gap: 16px;
+}
+.erp-auth-masthead .erp-brand {
   gap: 11px;
 }
-.erp-shell .erp-auth-masthead .erp-brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 6px;
-  background: var(--erp-accent-soft);
-  color: var(--erp-primary);
+.erp-auth-masthead .erp-brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #f5eee3;
+  color: #67471f;
+  box-shadow: inset 0 0 0 1px var(--zp-brass);
 }
-.erp-shell .erp-auth-masthead .erp-brand strong {
+.erp-auth-masthead .erp-brand strong {
   font-size: 18px;
   line-height: 1.3;
   letter-spacing: -0.45px;
-  color: var(--erp-ink);
 }
-.erp-shell .erp-auth-masthead .erp-brand small {
+.erp-auth-masthead .erp-brand small {
   font-size: 11px;
   line-height: 1.5;
-  letter-spacing: 0;
   color: var(--erp-muted);
 }
 .erp-auth-publisher {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  display: grid;
   gap: 3px;
-  max-width: 210px;
+  flex-shrink: 0;
   text-align: right;
-  text-decoration: none;
   line-height: 1.4;
-  color: var(--erp-muted);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  text-decoration: none;
 }
-.erp-auth-main {
-  width: 100%;
-  max-width: 996px;
-  flex: 1;
-  margin: 0 auto;
-  padding: 32px 32px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
-  grid-template-areas: 'context form';
-  gap: 88px;
-  align-content: center;
-  align-items: center;
-}
-.erp-auth-context {
-  grid-area: context;
-  max-width: 330px;
-}
-.erp-auth-context-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--erp-muted);
-}
-.erp-shell .erp-auth-context h2 {
-  font-family: inherit;
-  font-size: 27px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.65px;
-  margin: 10px 0 13px;
-}
-.erp-auth-context > p {
-  font-size: 13px;
-  color: var(--erp-muted);
-  line-height: 1.65;
-}
-.erp-auth-context dl {
-  margin: 26px 0 0;
-}
-.erp-auth-context dl > div {
-  padding: 14px 0;
-  border-top: 1px solid var(--erp-line);
-}
-.erp-auth-context dt {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--erp-ink);
-  margin-bottom: 4px;
-}
-.erp-auth-context dd {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--erp-muted);
-}
-.erp-auth-panel {
-  grid-area: form;
-  width: 100%;
-  padding: 30px;
-  border: 1px solid var(--erp-line);
-  border-radius: 7px;
-  background: #fff;
-  box-shadow: 0 1px 2px #20242c05;
-}
-.erp-auth-heading {
-  margin-bottom: 25px;
-}
-.erp-shell .erp-auth-heading h1 {
-  font-family: inherit;
-  font-size: 24px;
-  line-height: 1.3;
-  font-weight: 600;
-  letter-spacing: -0.5px;
-  color: var(--erp-ink);
-  margin: 0 0 7px;
-}
-.erp-auth-heading p {
-  color: var(--erp-muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-.erp-shell .erp-auth-panel label {
-  display: grid;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--erp-ink);
-}
-.erp-auth-workspace {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 17px;
-}
-.erp-shell .erp-auth-panel input,
-.erp-shell .erp-auth-panel select {
-  min-height: 40px;
-  height: 40px;
-  padding: 8px 10px;
-  border: 1px solid var(--erp-control-border);
-  border-radius: 5px;
-  font-size: 13px;
-  background: #fff;
-  color: var(--erp-ink);
-}
-.erp-shell .erp-auth-panel input:focus,
-.erp-shell .erp-auth-panel select:focus {
-  border-color: var(--erp-primary);
-}
-.erp-auth-panel form {
-  display: grid;
-  gap: 17px;
-  margin: 0;
-}
-.erp-shell .erp-auth-panel .erp-primary {
-  width: 100%;
-  min-height: 40px;
-  padding: 8px 14px;
-  border-radius: 5px;
-  font-size: 13px;
-  font-weight: 600;
-  margin-top: 4px;
-  justify-content: center;
-}
-.erp-auth-panel .erp-error {
-  font-size: 12px;
-  line-height: 1.5;
-  margin: 0 0 17px;
-}
-.erp-auth-access {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  border-top: 1px solid var(--erp-line);
-  padding-top: 17px;
-  margin-top: 22px !important;
-  font-size: 11px;
-  line-height: 1.6;
-  color: var(--erp-muted);
-}
-.erp-auth-access svg {
-  flex: none;
-  margin-top: 1px;
-}
-.erp-auth-footer {
-  width: 100%;
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 18px 32px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px 24px;
-  color: var(--erp-muted);
-  font-size: 10px;
-  line-height: 1.6;
-}
-@media (min-width: 1600px) {
-  .erp-auth-main {
-    flex-grow: 0;
-    margin-top: auto;
-    margin-bottom: auto;
-  }
-}
-@media (max-width: 800px) {
-  .erp-auth-main {
-    grid-template-columns: minmax(0, 1fr) 380px;
-    gap: 36px;
-    padding: 32px 24px;
-  }
-  .erp-auth-masthead-inner,
-  .erp-auth-footer {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-  .erp-auth-panel {
-    padding: 25px;
-  }
-}
-@media (max-width: 680px) {
-  .erp-auth-masthead-inner {
-    min-height: 64px;
-    padding: 12px 20px;
-  }
-  .erp-auth-main {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 28px 20px;
-  }
-  .erp-auth-context {
-    display: none;
-  }
-  .erp-auth-panel {
-    max-width: 400px;
-    padding: 25px;
-  }
-  .erp-shell .erp-auth-panel input,
-  .erp-shell .erp-auth-panel select,
-  .erp-shell .erp-auth-panel .erp-primary {
-    min-height: 44px;
-    height: 44px;
-    font-size: 14px;
-  }
-  .erp-auth-footer {
-    padding: 14px 20px;
-    justify-content: center;
-    text-align: center;
-    font-size: 10px;
-  }
-}
-
-.erp-auth-context > p,
-.erp-auth-context dd,
-.erp-auth-context-label,
-.erp-auth-footer {
-  color: #596579;
-}
-
 .erp-auth-publisher strong {
+  color: var(--erp-primary);
   font-size: 13px;
   letter-spacing: 0.08em;
 }
 .erp-auth-publisher span {
   color: #000;
   font-size: 9px;
-  letter-spacing: 0.02em;
+}
+.erp-auth-stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
+}
+.erp-auth-intro {
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  padding: clamp(40px, 6vw, 92px);
+  color: #fff;
+  background:
+    radial-gradient(circle, #b9ceff25 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(ellipse at 100% 100%, #294778, transparent 78%),
+    var(--zp-ink);
+}
+.erp-auth-intro-inner {
+  width: min(100%, 440px);
+}
+.erp-auth-intro-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d6e1f4;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.erp-auth-intro-label::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--zp-brass);
+}
+.erp-shell .erp-auth-intro h2 {
+  margin: 20px 0 16px;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: clamp(37px, 4.6vw, 68px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.06;
+}
+.erp-auth-intro-summary {
+  max-width: 34ch;
+  color: #d6e1f4;
+  font-size: 15px;
+}
+.erp-auth-capabilities {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  margin: 34px 0 0;
+  list-style: none;
+}
+.erp-auth-capabilities li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 47px;
+  border-top: 1px solid #b8cfff36;
+  font-size: 13px;
   font-weight: 500;
 }
-.erp-auth-publisher:hover {
-  color: var(--erp-primary);
+.erp-auth-capabilities svg {
+  color: #b9ceff;
+  flex: none;
+}
+.erp-auth-main {
+  width: min(calc(100% - 60px), 420px);
+  margin: auto;
+  padding-block: clamp(40px, 7vh, 76px);
+}
+.erp-auth-heading {
+  margin-bottom: 27px;
+}
+.erp-shell .erp-auth-heading h1 {
+  margin: 0 0 8px;
+  color: var(--erp-ink);
+  font-family: inherit;
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+}
+.erp-auth-heading p {
+  margin: 0;
+  color: var(--erp-muted);
+  font-size: 14px;
+}
+.erp-shell .erp-auth-main label,
+.erp-auth-workspace {
+  display: grid;
+  gap: 6px;
+}
+.erp-shell .erp-auth-main label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--erp-ink);
+}
+.erp-auth-workspace,
+.erp-auth-main .erp-error {
+  margin-bottom: 16px;
+}
+.erp-shell .erp-auth-main input,
+.erp-shell .erp-auth-main select,
+.erp-shell .erp-auth-main .erp-primary {
+  min-height: 46px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.erp-auth-main form {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+.erp-shell .erp-auth-main .erp-primary {
+  margin-top: 4px;
+  justify-content: center;
+}
+.erp-auth-access {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border-top: 1px solid var(--erp-line);
+  padding-top: 16px;
+  margin-top: 22px;
+  font-size: 12px;
+  color: var(--erp-muted);
+}
+.erp-auth-access svg {
+  flex: none;
+  margin-top: 2px;
+}
+.erp-auth-footer {
+  padding-block: 18px;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  color: var(--erp-muted);
+  font-size: 11px;
 }
 .erp-auth-footer a {
   color: #000;
@@ -293,11 +211,38 @@
   text-decoration: underline;
 }
 @media (max-width: 680px) {
-  .erp-auth-masthead-inner {
-    gap: 16px;
-    flex-wrap: wrap;
+  .erp-auth-stage {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .erp-auth-publisher {
-    max-width: 170px;
+  .erp-auth-intro {
+    justify-items: center;
+    padding: 23px 24px 26px;
+  }
+  .erp-shell .erp-auth-intro h2 {
+    font-size: clamp(28px, 7vw, 34px);
+    margin: 8px 0 0;
+  }
+  .erp-auth-intro-summary,
+  .erp-auth-capabilities {
+    display: none;
+  }
+  .erp-auth-main {
+    width: min(calc(100% - 48px), 440px);
+    padding-block: 28px;
+  }
+  .erp-auth-masthead-inner,
+  .erp-auth-footer {
+    padding-inline: 20px;
+  }
+  .erp-auth-masthead-inner {
+    min-height: 64px;
+    padding-block: 12px;
+  }
+  .erp-auth-publisher span {
+    display: none;
+  }
+  .erp-auth-footer {
+    justify-content: center;
+    text-align: center;
   }
 }
