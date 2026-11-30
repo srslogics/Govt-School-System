@@ -13,12 +13,10 @@ export async function seedTeacherDemo(db: Database) {
     if (
       schools.length !== 2 ||
       !schools.some(
-        (s) =>
-          s.id === 'school-a' && s.name === 'NMC Demo School A · Fictional',
+        (s) => s.id === 'school-a' && s.name === 'ZP Demo School A · Fictional',
       ) ||
       !schools.some(
-        (s) =>
-          s.id === 'school-b' && s.name === 'NMC Demo School B · Fictional',
+        (s) => s.id === 'school-b' && s.name === 'ZP Demo School B · Fictional',
       )
     )
       return;

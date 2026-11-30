@@ -221,7 +221,7 @@ export function createHandler(db: Database, publicOrigin?: string) {
             )
               throw new ErpError(
                 403,
-                'Municipal summary exports are available to the Commissioner.',
+                'District summary exports are available to the Chief Executive Officer.',
               );
             const view = await readOversight(
               db,
@@ -233,7 +233,7 @@ export function createHandler(db: Database, publicOrigin?: string) {
                 headers: {
                   ...privateHeaders,
                   'Content-Type': 'text/csv; charset=utf-8',
-                  'Content-Disposition': `attachment; filename="municipal-summary-${view.date}.csv"`,
+                  'Content-Disposition': `attachment; filename="district-summary-${view.date}.csv"`,
                 },
               });
             return json(view);

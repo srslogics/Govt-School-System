@@ -50,13 +50,13 @@ export async function prepareHostedMeetingDemo(
         (school) =>
           school.id === 'school-a' &&
           school.code === 'DEMO-A' &&
-          school.name === 'NMC Demo School A · Fictional',
+          school.name === 'ZP Demo School A · Fictional',
       ) ||
       !schools.some(
         (school) =>
           school.id === 'school-b' &&
           school.code === 'DEMO-B' &&
-          school.name === 'NMC Demo School B · Fictional',
+          school.name === 'ZP Demo School B · Fictional',
       ) ||
       !accounts.length ||
       accounts.some(

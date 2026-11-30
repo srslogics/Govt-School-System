@@ -217,6 +217,34 @@ export async function initializeDatabase(db: Database) {
       .filter(Boolean),
     'write',
   );
+  // Rename only the original demo fixtures so existing deployments keep their records.
+  await db.batch(
+    [
+      ...['a', 'b'].map((suffix) => {
+        const label = suffix.toUpperCase();
+        return {
+          sql: 'UPDATE school SET name=? WHERE id=? AND code=? AND name=?',
+          args: [
+            `ZP Demo School ${label} · Fictional`,
+            `school-${suffix}`,
+            `DEMO-${label}`,
+            `NMC Demo School ${label} · Fictional`,
+          ],
+        };
+      }),
+      {
+        sql: 'UPDATE account SET name=? WHERE id=? AND username=? AND role=? AND name=?',
+        args: [
+          'Demo Chief Executive Officer',
+          'commissioner',
+          'commissioner',
+          'commissioner',
+          'Demo Commissioner',
+        ],
+      },
+    ],
+    'write',
+  );
 }
 
 export function openFileDatabase(path: string) {

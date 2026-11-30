@@ -285,7 +285,7 @@ export async function report(
   if (!['principal', 'officer', 'commissioner'].includes(account.role))
     throw new ErpError(
       403,
-      'Reports are available to principals, officers and the Commissioner.',
+      'Reports are available to principals, officers and the Chief Executive Officer.',
     );
   const scoped = (await workspace(db, account)).schools;
   const schools =

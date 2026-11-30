@@ -623,7 +623,7 @@ void test('officer screens exchange inspection, escalation and circular response
       fireEvent.click(screen.getByRole('button', { name }));
     await as('officer.a');
     assert(screen.getByRole('heading', { name: 'Schools needing attention' }));
-    assert(!screen.queryByText('NMC Demo School B · Fictional'));
+    assert(!screen.queryByText('ZP Demo School B · Fictional'));
     click('School profiles');
     await screen.findByRole('heading', { name: 'School profiles' });
     assert(!screen.queryByText('Sample learner A-1'));
@@ -782,7 +782,7 @@ void test('Commissioner municipal dashboard compares schools and verifies assign
       fireEvent.click(screen.getByRole('button', { name }));
     await as('commissioner');
     assert(
-      screen.getByRole('heading', { name: 'Municipal education overview' }),
+      screen.getByRole('heading', { name: 'District education overview' }),
     );
     const exportLink = screen.getByRole('link', {
       name: 'Export all schools summary CSV',
@@ -792,21 +792,21 @@ void test('Commissioner municipal dashboard compares schools and verifies assign
     assert(screen.getByRole('heading', { name: 'School comparison' }));
     assert.equal(screen.getAllByRole('row').length, 3);
     change('Order schools by', 'coverage');
-    click('Municipal priorities');
+    click('District priorities');
     change('Responsible education officer', 'officer.a');
     change('Priority title', 'UI municipal classroom action');
     change('Priority category', 'infrastructure');
     change('Urgency', 'high');
     change(
-      'Commissioner instructions',
+      'Chief Executive Officer instructions',
       'Coordinate classroom repairs and verify school readiness',
     );
-    click('Save municipal assignment');
+    click('Save district assignment');
     await screen.findByRole('heading', {
       name: 'UI municipal classroom action',
     });
     await as('officer.a');
-    click('Municipal priorities');
+    click('District priorities');
     await screen.findByRole('heading', {
       name: 'UI municipal classroom action',
     });
@@ -818,16 +818,16 @@ void test('Commissioner municipal dashboard compares schools and verifies assign
     click('Save officer progress');
     await screen.findByText('reported');
     await as('commissioner');
-    click('Municipal priorities');
+    click('District priorities');
     await screen.findByRole('heading', {
       name: 'UI municipal classroom action',
     });
     change('Verification outcome', 'in-progress');
     change('Verification remarks', 'Confirm final safety check');
-    click('Save municipal verification');
+    click('Save district verification');
     await screen.findByText('in-progress');
     await as('officer.a');
-    click('Municipal priorities');
+    click('District priorities');
     await screen.findByRole('heading', {
       name: 'UI municipal classroom action',
     });
@@ -836,12 +836,12 @@ void test('Commissioner municipal dashboard compares schools and verifies assign
     click('Save officer progress');
     await screen.findByText('reported');
     await as('commissioner');
-    click('Municipal priorities');
+    click('District priorities');
     await screen.findByRole('heading', {
       name: 'UI municipal classroom action',
     });
     change('Verification remarks', 'Completion verified');
-    click('Save municipal verification');
+    click('Save district verification');
     await waitFor(async () =>
       assert.equal(
         (
@@ -860,14 +860,14 @@ void test('Commissioner municipal dashboard compares schools and verifies assign
     assert(screen.getByText('closed'));
     assert(!screen.queryByText('Verify officer report'));
     await as('principal.a');
-    click('Municipal priorities');
+    click('District priorities');
     change('Priority filter', 'closed');
     await screen.findByRole('heading', {
       name: 'UI municipal classroom action',
     });
     assert(!screen.queryByText('Update assigned priority'));
     assert(
-      !screen.queryByRole('button', { name: 'Save municipal assignment' }),
+      !screen.queryByRole('button', { name: 'Save district assignment' }),
     );
   } finally {
     cleanup();

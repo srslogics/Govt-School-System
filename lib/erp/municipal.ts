@@ -39,7 +39,7 @@ function allow(account: Account) {
   if (!['commissioner', 'officer', 'principal'].includes(account.role))
     throw new ErpError(
       403,
-      'Municipal follow-ups are available to supervising officers and school principals.',
+      'District follow-ups are available to supervising officers and school principals.',
     );
 }
 export async function readMunicipal(
@@ -82,7 +82,7 @@ export async function updateMunicipal(
   if (account.role === 'principal')
     throw new ErpError(
       403,
-      'Principals can read municipal priorities; the assigned officer reports progress.',
+      'Principals can read district priorities; the assigned officer reports progress.',
     );
   return write(db, async (tx) => {
     const schoolId = requiredText(body.schoolId, 'School');
@@ -109,7 +109,7 @@ export async function updateMunicipal(
       if (account.role !== 'commissioner')
         throw new ErpError(
           403,
-          'Only the Commissioner can assign and verify municipal priorities.',
+          'Only the Chief Executive Officer can assign and verify district priorities.',
         );
     };
     const officer = () => {
@@ -217,7 +217,7 @@ export async function updateMunicipal(
         officerId = await owner();
         status = 'assigned';
         verification = note;
-      } else throw new ErpError(400, 'Unknown municipal action.');
+      } else throw new ErpError(400, 'Unknown district action.');
       await run(
         tx,
         'UPDATE municipal_priority SET officer_id=?,status=?,progress=?,verification=?,version=version+1 WHERE id=?',
@@ -269,7 +269,7 @@ export function municipalCsv(view: OversightView) {
       'Recorded expenses paise',
       'Current zero-stock item types',
       'Current escalated requests',
-      'Current open municipal priorities',
+      'Current open district priorities',
     ],
   ];
   for (const s of view.schools)

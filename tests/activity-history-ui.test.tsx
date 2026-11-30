@@ -101,7 +101,7 @@ void test('seeded workspaces render mixed legacy and structured history in the c
     for (const [username, section, note] of [
       [
         'commissioner',
-        'Municipal priorities',
+        'District priorities',
         'School improvement priority and officer follow-up recorded.',
       ],
       ['officer.a', 'Inspections', 'Legacy school visit note.'],

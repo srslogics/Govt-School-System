@@ -153,8 +153,8 @@ export async function seedExpandedDemo(
       'SELECT id,code,name FROM school',
     );
     const expected = [
-      { id: 'school-a', code: 'DEMO-A', name: 'NMC Demo School A · Fictional' },
-      { id: 'school-b', code: 'DEMO-B', name: 'NMC Demo School B · Fictional' },
+      { id: 'school-a', code: 'DEMO-A', name: 'ZP Demo School A · Fictional' },
+      { id: 'school-b', code: 'DEMO-B', name: 'ZP Demo School B · Fictional' },
       ...schoolNames.map((name, i) => ({
         id: `${prefix}school-${i + 2}`,
         code: `SS49-SAMPLE-${i + 3}`,
@@ -1227,7 +1227,7 @@ export async function seedExpandedDemo(
                 : 'School review completed. Family outreach and classroom support actions are being tracked.',
             verification:
               (n + si) % 4 === 3
-                ? 'Commissioner reviewed the officer summary and accepted closure.'
+                ? 'Chief Executive Officer reviewed the officer summary and accepted closure.'
                 : '',
             author_id: 'commissioner',
             happened_at: at(-14),

@@ -1,10 +1,10 @@
-# Shiksha-Setu school operations pilot
+# Zilla Parishad, Nagpur school management demo
 
 React/TypeScript demonstration of a Nagpur school-administration command centre and six role workspaces. All schools, counts, contacts and governance routing shown here are illustrative and unverified. No government endorsement or live data connection is implied. Do not enter real student, family, personnel or financial information.
 
 ## Run the shared attendance workspace
 
-On the Node host, the main URL opens the shared pilot at **`/erp`**. The original sample modules have a separate sign-in at **`/preview`**. Attendance, assignments, enrolments, credentials and session records use one server-side database. Render uses hosted Turso libSQL. Local development can use a SQLite file. All seeded names are fictional. The principal/officer assignments are configurable and do not represent a confirmed NMC hierarchy.
+On the Node host, the main URL opens the shared pilot at **`/erp`**. The original multi-authority reference modules have a separate sign-in at **`/preview`**. Attendance, assignments, enrolments, credentials and session records use one server-side database. Render uses hosted Turso libSQL. Local development can use a SQLite file. All seeded names are fictional. The principal/officer assignments are configurable and do not represent a confirmed government hierarchy. The district executive workspace is displayed as Chief Executive Officer. Its demo username remains `commissioner`.
 
 Use Node 22.13+ and run these commands from this repository:
 

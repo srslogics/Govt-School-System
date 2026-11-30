@@ -61,7 +61,7 @@ function allow(account: Account) {
   if (!['principal', 'officer', 'commissioner'].includes(account.role))
     throw new ErpError(
       403,
-      'School oversight is available to assigned principals, education officers and the Commissioner.',
+      'School oversight is available to assigned principals, education officers and the Chief Executive Officer.',
     );
 }
 function date(value: unknown, label: string) {
@@ -281,7 +281,7 @@ export async function updateOversight(
       if (!officer)
         throw new ErpError(
           403,
-          'Only education officers or the Commissioner can perform this action.',
+          'Only education officers or the Chief Executive Officer can perform this action.',
         );
     };
     const onlyPrincipal = () => {

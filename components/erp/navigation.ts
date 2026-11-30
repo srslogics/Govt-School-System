@@ -125,9 +125,9 @@ export function oversightLinks(role: Role): WorkspaceLink[] {
   const core: WorkspaceLink[] =
     role === 'commissioner'
       ? [
-          ['municipal', 'Municipal overview'],
+          ['municipal', 'District overview'],
           ['comparison', 'School comparison'],
-          ['priorities', 'Municipal priorities'],
+          ['priorities', 'District priorities'],
           ['escalations', 'Escalated decisions'],
           ['schools', 'School profiles'],
         ]
@@ -137,8 +137,7 @@ export function oversightLinks(role: Role): WorkspaceLink[] {
             ['overview', 'Overview'],
             ['schools', 'School profiles'],
           ];
-  if (role !== 'commissioner')
-    core.push(['priorities', 'Municipal priorities']);
+  if (role !== 'commissioner') core.push(['priorities', 'District priorities']);
   core.push(
     ['inspection', 'Inspections'],
     ['request', 'School requests'],

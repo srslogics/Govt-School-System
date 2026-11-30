@@ -10,7 +10,7 @@ export const fictionalAccounts: [string, string, Role][] = [
   ['principal.a', 'Demo Principal A', 'principal'],
   ['principal.b', 'Demo Principal B', 'principal'],
   ['officer.a', 'Demo Education Officer A', 'officer'],
-  ['commissioner', 'Demo Commissioner', 'commissioner'],
+  ['commissioner', 'Demo Chief Executive Officer', 'commissioner'],
   ['parent.a', 'Demo Guardian A', 'parent'],
   ['parent.b', 'Demo Guardian B', 'parent'],
   ['office.a', 'Demo School Office A', 'clerk'],
@@ -26,8 +26,8 @@ export async function seedFictionalSchools(
   const date = todayInNagpur();
   const statements: InStatement[] = [];
   for (const [id, code, name] of [
-    ['school-a', 'DEMO-A', 'NMC Demo School A · Fictional'],
-    ['school-b', 'DEMO-B', 'NMC Demo School B · Fictional'],
+    ['school-a', 'DEMO-A', 'ZP Demo School A · Fictional'],
+    ['school-b', 'DEMO-B', 'ZP Demo School B · Fictional'],
   ])
     statements.push({
       sql: 'INSERT INTO school VALUES (?, ?, ?)',

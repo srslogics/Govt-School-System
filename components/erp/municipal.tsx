@@ -72,7 +72,7 @@ export function MunicipalDashboard({
     <div className="erp-municipal">
       {view === 'municipal' && (
         <>
-          {!embedded && <h3>Municipal education overview</h3>}
+          {!embedded && <h3>District education overview</h3>}
           <div className="erp-portal-metrics">
             <div>
               <strong>{schools.length}</strong>
@@ -113,7 +113,7 @@ export function MunicipalDashboard({
                 </strong>
               </button>
               <button type="button" onClick={() => onNavigate('priorities')}>
-                <span>Overdue municipal priorities</span>
+                <span>Overdue district priorities</span>
                 <strong>
                   {
                     priorities.filter((row) => open(row) && row.due < today)
@@ -198,16 +198,16 @@ export function MunicipalDashboard({
                     onNavigate('priorities');
                   }}
                 >
-                  Open municipal priorities
+                  Open district priorities
                 </button>
               </article>
             ))}
           {!priorities.some((row) => open(row) && row.priority === 'high') && (
-            <p>No open high-priority municipal assignments in this view.</p>
+            <p>No open high-priority district assignments in this view.</p>
           )}
           <div className="erp-portal-next">
             <button type="button" onClick={() => onNavigate('priorities')}>
-              Assign a municipal priority
+              Assign a district priority
             </button>
             <button type="button" onClick={() => onNavigate('circular')}>
               Issue school circular
@@ -317,7 +317,7 @@ export function MunicipalDashboard({
         Export all schools summary CSV
       </a>
       <p className="erp-directory-help">
-        The export includes all schools in your municipal scope. Attendance uses
+        The export includes all schools in your district scope. Attendance uses
         reported marks; academic averages use published results. Staff account
         counts are not sanctioned positions, and grant allocations are not
         verified bank balances.
@@ -381,7 +381,7 @@ export function MunicipalPriorities({
       form.reset();
       if (action === 'assign')
         setTarget(schoolId || workspace.schools[0]?.id || '');
-      setMessage('Municipal priority saved.');
+      setMessage('District priority saved.');
     } catch (failure) {
       setError(errorMessage(failure));
     } finally {
@@ -407,12 +407,12 @@ export function MunicipalPriorities({
   );
   return (
     <div className="erp-municipal">
-      <h3>Municipal priorities</h3>
+      <h3>District priorities</h3>
       <p>
         {commissioner
           ? 'Assign a school priority to its education officer, then verify the officer’s completion report.'
           : officer
-            ? 'Report progress on priorities assigned to you. The Commissioner verifies completion.'
+            ? 'Report progress on priorities assigned to you. The Chief Executive Officer verifies completion.'
             : 'Read the priorities assigned to your school’s supervising officer.'}
       </p>
       {error && (
@@ -476,7 +476,7 @@ export function MunicipalPriorities({
               />
             </label>
             <label>
-              Commissioner instructions
+              Chief Executive Officer instructions
               <textarea name="note" required maxLength={2000} />
             </label>
             {!local.officers.some((row) => row.schoolId === target) && (
@@ -492,7 +492,7 @@ export function MunicipalPriorities({
               }
               className="erp-primary"
             >
-              Save municipal assignment
+              Save district assignment
             </button>
           </form>
         </details>
@@ -510,10 +510,7 @@ export function MunicipalPriorities({
           <option value="closed">Closed priorities</option>
         </select>
       </label>
-      <RecordPreview
-        className="erp-portal-records"
-        label="Municipal priorities"
-      >
+      <RecordPreview className="erp-portal-records" label="District priorities">
         {priorities.map((row) => (
           <article
             className="erp-portal-record"
@@ -546,7 +543,7 @@ export function MunicipalPriorities({
             )}
             {row.verification && (
               <blockquote>
-                <strong>Commissioner remarks</strong>
+                <strong>Chief Executive Officer remarks</strong>
                 {row.verification}
               </blockquote>
             )}
@@ -589,7 +586,7 @@ export function MunicipalPriorities({
                     Verification remarks
                     <textarea name="note" required maxLength={2000} />
                   </label>
-                  <button disabled={busy}>Save municipal verification</button>
+                  <button disabled={busy}>Save district verification</button>
                 </form>
               </details>
             )}
@@ -607,7 +604,7 @@ export function MunicipalPriorities({
               </details>
             )}
             <details>
-              <summary>Municipal action history</summary>
+              <summary>District action history</summary>
               {local.history
                 .filter((item) => item.targetId === row.id)
                 .map((item) => {
@@ -634,7 +631,7 @@ export function MunicipalPriorities({
         ))}
       </RecordPreview>
       {!priorities.length && (
-        <p>No municipal priorities match this school and filter.</p>
+        <p>No district priorities match this school and filter.</p>
       )}
     </div>
   );

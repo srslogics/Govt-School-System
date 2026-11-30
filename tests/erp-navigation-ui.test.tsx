@@ -158,7 +158,7 @@ void test('unified workspace navigation retains role scope, route selection, sea
     await screen.findByRole('heading', { name: 'Class attendance', level: 1 });
     const commissioner = await mount('commissioner');
     await screen.findByRole('heading', {
-      name: 'Municipal overview',
+      name: 'District overview',
       level: 1,
     });
     assert.equal(

@@ -110,7 +110,7 @@ export const roleLabels: Record<Role, string> = {
   teacher: 'Teacher',
   principal: 'Principal',
   officer: 'Education officer',
-  commissioner: 'Commissioner',
+  commissioner: 'Chief Executive Officer',
   parent: 'Parent / guardian',
   clerk: 'School office',
   accountant: 'Accounts staff',

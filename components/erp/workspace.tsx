@@ -183,7 +183,7 @@ export function ErpWorkspace({ initial }: { initial: Initial }) {
                         ['library.a', 'Librarian'],
                         ['support.a', 'Support staff'],
                         ['officer.a', 'Education officer'],
-                        ['commissioner', 'Commissioner'],
+                        ['commissioner', 'Chief Executive Officer'],
                         ['admin', 'Administrator'],
                       ].map(([username, label]) => (
                         <option key={username} value={username}>
@@ -236,9 +236,11 @@ export function ErpWorkspace({ initial }: { initial: Initial }) {
               </section>
               <aside
                 className="erp-auth-context"
-                aria-label="About Shiksha-Setu"
+                aria-label="About the school management platform"
               >
-                <span className="erp-auth-context-label">Shiksha-Setu ERP</span>
+                <span className="erp-auth-context-label">
+                  Zilla Parishad, Nagpur
+                </span>
                 <h2>School operations</h2>
                 <p>
                   Student records, daily administration and reporting for
@@ -269,7 +271,7 @@ export function ErpWorkspace({ initial }: { initial: Initial }) {
                 SS49 D1T1TECH (OPC) PRIVATE LIMITED
               </a>
               <span>
-                Independent demonstration · Fictional records · No NMC
+                Independent demonstration · Fictional records · No government
                 endorsement
               </span>
             </footer>
@@ -287,7 +289,7 @@ function Brand({ caption = 'School ERP by SS49' }: { caption?: string }) {
         <GraduationCap size={24} />
       </span>
       <span>
-        <strong>Shiksha-Setu</strong>
+        <strong>Zilla Parishad, Nagpur</strong>
         <small>{caption}</small>
       </span>
     </div>
@@ -439,7 +441,7 @@ function SignedWorkspace({
     sectionLabel ??
     (tab === 'oversight'
       ? account.role === 'commissioner'
-        ? 'Municipal education'
+        ? 'District education'
         : 'School oversight'
       : tab === 'setup'
         ? 'School administration'
@@ -836,7 +838,7 @@ function SignedWorkspace({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Shiksha-Setu by SS49 D1T1TECH (OPC) PRIVATE LIMITED
+              School management platform by SS49 D1T1TECH (OPC) PRIVATE LIMITED
             </a>
             <span>
               Independent pilot · No government connection or endorsement

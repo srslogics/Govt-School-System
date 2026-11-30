@@ -187,7 +187,7 @@ export function OversightPanel({
               : principal
                 ? 'Officer coordination'
                 : commissioner
-                  ? 'Commissioner workspace'
+                  ? 'Chief Executive Officer workspace'
                   : 'Education Officer workspace'}
           </h2>
           <p>School reporting, inspections, requests and compliance records.</p>
@@ -325,7 +325,7 @@ export function OversightPanel({
                       setStatus('escalated');
                     }}
                   >
-                    <span>Escalated for Commissioner decision</span>
+                    <span>Escalated for Chief Executive Officer decision</span>
                     <strong>
                       {
                         records.filter((row) => row.status === 'escalated')
@@ -769,8 +769,9 @@ export function OversightPanel({
                     )}
                     {row.status === 'escalated' && (
                       <p>
-                        Awaiting Commissioner decision. Request dispositions do
-                        not authorise spending or execute payments.
+                        Awaiting Chief Executive Officer decision. Request
+                        dispositions do not authorise spending or execute
+                        payments.
                       </p>
                     )}
                     <small>
@@ -871,7 +872,12 @@ export function OversightPanel({
                             ['returned', 'Return to school'],
                             ['declined', 'Decline request'],
                             ...(!commissioner
-                              ? [['escalated', 'Escalate to Commissioner']]
+                              ? [
+                                  [
+                                    'escalated',
+                                    'Escalate to Chief Executive Officer',
+                                  ],
+                                ]
                               : []),
                           ]}
                           row={row}
