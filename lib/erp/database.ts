@@ -242,6 +242,15 @@ export async function initializeDatabase(db: Database) {
           'Demo Commissioner',
         ],
       },
+      {
+        sql: 'UPDATE municipal_priority SET verification=? WHERE id GLOB ? AND author_id=? AND verification=?',
+        args: [
+          'Chief Executive Officer reviewed the officer summary and accepted closure.',
+          'ss49-sample-priority-[0-7]-[0-3]',
+          'commissioner',
+          'Commissioner reviewed the officer summary and accepted closure.',
+        ],
+      },
     ],
     'write',
   );

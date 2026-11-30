@@ -126,7 +126,7 @@ void test('Return and resubmission, required remarks and stale duplicate decisio
 void test('Canonical sessions discard injected role and assignment; command actor validated', () => {
   const value = canonicalSession({
     userId: 'parent',
-    role: 'Municipal Commissioner',
+    role: 'Chief Executive Officer',
     app: 'executive',
   });
   assert.equal(value?.app, 'community');

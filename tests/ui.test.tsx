@@ -183,7 +183,7 @@ void test('Restoring a tampered profile uses canonical parent role', async () =>
     JSON.stringify({
       userId: 'parent',
       app: 'executive',
-      role: 'Municipal Commissioner',
+      role: 'Chief Executive Officer',
       name: 'Injected',
     }),
   );

@@ -45,12 +45,11 @@ const apps: AppDef[] = [
     id: 'executive',
     name: 'Executive Command',
     short: 'For senior administration',
-    audience: 'Commissioner · CEO ZP · Education Officer',
+    audience: 'Chief Executive Officer · Education Officers',
     description:
       'District decisions, reviews, escalations and consolidated performance.',
     icon: Landmark,
     roles: [
-      'Municipal Commissioner',
       'Chief Executive Officer, ZP',
       'Education Officer — Primary',
       'Education Officer — Secondary',
@@ -75,7 +74,12 @@ const apps: AppDef[] = [
         'ZP Education Office',
         'Due today',
       ],
-      ['EXE/1192', 'Review structural repair sanction', 'NMC Zone 8', '2 days'],
+      [
+        'EXE/1192',
+        'Review structural repair sanction',
+        'Kamptee Block',
+        '2 days',
+      ],
       [
         'EXE/0261',
         'PM POSHAN reconciliation direction',
@@ -95,7 +99,7 @@ const apps: AppDef[] = [
     id: 'field',
     name: 'Field Officer',
     short: 'For supervisory officers',
-    audience: 'BEO · AEO · Zone Inspector · Cluster Head',
+    audience: 'BEO · Extension Officer · Cluster Head',
     description:
       'Mobile-first visits, inspections, school exceptions and compliance follow-up.',
     icon: ClipboardCheck,
@@ -103,7 +107,7 @@ const apps: AppDef[] = [
       'Block Education Officer — Hingna',
       'Block Education Officer — Parseoni',
       'Assistant Education Officer — Primary',
-      'Zone School Inspector — Zone 8',
+      'Extension Officer — Education',
       'Cluster Head — Hingna 04',
     ],
     nav: [
@@ -308,7 +312,7 @@ const apps: AppDef[] = [
     icon: Database,
     roles: [
       'District MIS Officer',
-      'NMC Data Nodal Officer',
+      'ZP Data Nodal Officer',
       'ZP Data Nodal Officer',
       'System Administrator',
     ],
@@ -433,7 +437,7 @@ export default function AppsPage() {
           <Network size={22} />
         </div>
         <div>
-          <span>शिक्षण सेतु</span>
+          <span>जिल्हा परिषद, नागपूर</span>
           <strong>Applications</strong>
         </div>
         <Link href="/preview">My work →</Link>

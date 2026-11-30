@@ -76,13 +76,13 @@ const issues: Issue[] = [
     stage: 'Education Officer',
   },
   {
-    id: 'NMC/EDU/2026/1192',
+    id: 'ZP/EDU/2026/1192',
     subject: 'Structural repair estimate — Block B',
-    school: 'NMC Hindi High School, Zone 8',
-    authority: 'NMC',
+    school: 'ZP Secondary School, Kamptee',
+    authority: 'Zilla Parishad',
     pending: '4 days',
     priority: 'Immediate',
-    stage: 'Municipal Commissioner',
+    stage: 'Chief Executive Officer, ZP',
   },
   {
     id: 'BEO/HIN/2026/0834',
@@ -103,20 +103,20 @@ const issues: Issue[] = [
     stage: 'Deputy Education Officer',
   },
   {
-    id: 'NMC/INS/2026/0620',
+    id: 'ZP/INS/2026/0620',
     subject: 'Annual fire-safety inspection report',
-    school: 'NMC Marathi School, Mahal',
-    authority: 'NMC',
+    school: 'ZP Primary School, Umred',
+    authority: 'Zilla Parishad',
     pending: '1 day',
     priority: 'Routine',
-    stage: 'Zone Inspector',
+    stage: 'BEO Umred',
   },
 ];
 const schools: SchoolRow[] = [
   {
     udise: '27091500101',
-    name: 'NMC Marathi Primary School, Mahal',
-    authority: 'NMC / Zone 6',
+    name: 'ZP Primary School, Umred',
+    authority: 'Zilla Parishad / Umred',
     level: 'Primary',
     students: '486',
     attendance: '97.4%',
@@ -137,8 +137,8 @@ const schools: SchoolRow[] = [
   },
   {
     udise: '27091304302',
-    name: 'NMC Hindi High School, Mominpura',
-    authority: 'NMC / Zone 8',
+    name: 'ZP Secondary School, Kamptee',
+    authority: 'Zilla Parishad / Kamptee',
     level: 'Secondary',
     students: '742',
     attendance: '94.8%',
@@ -159,8 +159,8 @@ const schools: SchoolRow[] = [
   },
   {
     udise: '27090802901',
-    name: 'Municipal School, Kamptee',
-    authority: 'Municipal Council',
+    name: 'ZP Composite School, Kamptee',
+    authority: 'Zilla Parishad / Kamptee',
     level: 'Composite',
     students: '529',
     attendance: '92.3%',
@@ -170,8 +170,8 @@ const schools: SchoolRow[] = [
   },
   {
     udise: '27091001504',
-    name: 'Government High School, Umred',
-    authority: 'State Government',
+    name: 'ZP Secondary School, Umred',
+    authority: 'Zilla Parishad / Umred',
     level: 'Secondary',
     students: '604',
     attendance: '95.7%',
@@ -190,9 +190,9 @@ const staff = [
     'Proposal due',
   ],
   [
-    'EST/NMC/2026/207',
+    'EST/ZP/2026/207',
     'Assistant Teacher — Marathi',
-    'NMC Primary School, Zone 3',
+    'ZP Primary School, Bhiwapur',
     '2',
     'Vacant 38 days',
     'Under review',
@@ -206,9 +206,9 @@ const staff = [
     'Priority',
   ],
   [
-    'EST/MC/2026/039',
+    'EST/ZP/2026/039',
     'Science Teacher',
-    'Municipal High School, Katol',
+    'ZP Secondary School, Katol',
     '1',
     'Vacant 21 days',
     'Advertised',
@@ -234,12 +234,12 @@ const inspections = [
   ],
   [
     'INS/2026/0818',
-    'NMC Hindi High School, Zone 8',
-    'NMC Zone 8',
+    'ZP Secondary School, Kamptee',
+    'Kamptee Block',
     'Safety',
     '31 Aug 2026',
     'Overdue',
-    'Zone Inspector 8',
+    'BEO Kamptee',
   ],
   [
     'INS/2026/0796',
@@ -252,17 +252,17 @@ const inspections = [
   ],
   [
     'INS/2026/0764',
-    'Municipal School, Kamptee',
-    'Municipal Council',
+    'ZP Composite School, Kamptee',
+    'Zilla Parishad / Kamptee',
     'Infrastructure',
     '25 Aug 2026',
     'Correction due',
-    'Chief Officer',
+    'BEO Kamptee',
   ],
   [
     'INS/2026/0852',
-    'Government High School, Umred',
-    'State Govt.',
+    'ZP Secondary School, Umred',
+    'Umred Block',
     'Safety',
     '08 Sep 2026',
     'Scheduled',
@@ -279,12 +279,12 @@ const works = [
     'EE, Zilla Parishad',
   ],
   [
-    'NMC/EDU/88',
+    'ZP/EDU/88',
     'Roof and electrical repairs',
-    'NMC High School, Zone 7',
+    'ZP Secondary School, Katol',
     '₹18.40 lakh',
     'Administrative approval',
-    'Municipal Commissioner',
+    'Chief Executive Officer, ZP',
   ],
   [
     'GR/2026/204',
@@ -297,10 +297,10 @@ const works = [
   [
     'ASSET/2026/61',
     'ICT laboratory equipment',
-    'Municipal School, Kamptee',
+    'ZP Composite School, Kamptee',
     '₹9.75 lakh',
     'Procurement',
-    'Chief Officer',
+    'BEO Kamptee',
   ],
   [
     'CW/2026/137',
@@ -426,15 +426,13 @@ export default function Home() {
           <Landmark size={23} />
         </div>
         <div className="title">
-          <span>जिल्हा शिक्षण कार्यालय, नागपूर</span>
+          <span>शिक्षण विभाग, जिल्हा परिषद, नागपूर</span>
           <strong>
             {lang === 'EN'
-              ? 'District Education Office, Nagpur'
-              : 'जिल्हा शिक्षण कार्यालय, नागपूर'}
+              ? 'Zilla Parishad Education Department, Nagpur'
+              : 'शिक्षण विभाग, जिल्हा परिषद, नागपूर'}
           </strong>
-          <small>
-            School Education and Sports Department · Government of Maharashtra
-          </small>
+          <small>Independent demonstration · Fictional records</small>
         </div>
         <div className="header-tools">
           <button
@@ -468,8 +466,7 @@ export default function Home() {
       </header>
       <div className="system-bar">
         <span>
-          <ShieldCheck size={14} /> Shikshan Setu · District School
-          Administration System
+          <ShieldCheck size={14} /> School Management Demo
         </span>
         <div>
           <b>Data date:</b> 31 August 2026 <i /> <b>Academic year:</b> 2026–27{' '}
@@ -649,8 +646,8 @@ function Overview({
               'nagpur-district-briefing.csv',
               ['Indicator', 'Value'],
               [
-                ['Schools', '1,247'],
-                ['Students', '2,84,190'],
+                ['Schools', '842'],
+                ['Students', '1,26,480'],
                 ['Vacant posts', '312'],
                 ['Files beyond SLA', '47'],
               ],
@@ -662,14 +659,14 @@ function Overview({
       </PageHead>
       <section className="stats">
         <Stat
-          label="Schools in district register"
-          value="1,247"
-          note="218 NMC · 842 ZP · 187 other"
+          label="Schools in the Zilla Parishad sample register"
+          value="842"
+          note="Illustrative Zilla Parishad coverage"
         />
         <Stat
           label="Student enrolment"
-          value="2,84,190"
-          note="Reported by 1,231 schools"
+          value="1,26,480"
+          note="Illustrative enrolment across participating schools"
         />
         <Stat
           label="Sanctioned teaching posts"
@@ -745,9 +742,8 @@ function Overview({
             </div>
           </div>
           {[
-            ['NMC zones', '10 / 10', '10', '10', 'Complete'],
-            ['ZP blocks', '12 / 13', '12', '13', 'Parseoni return pending'],
-            ['Municipal councils', '11 / 14', '11', '14', '3 returns overdue'],
+            ['Block returns', '12 / 13', '12', '13', 'Parseoni return pending'],
+            ['Cluster returns', '93 / 96', '93', '96', '3 returns overdue'],
           ].map((r) => (
             <div className="receipt" key={r[0]}>
               <div>
@@ -780,24 +776,19 @@ function Overview({
         <div className="coverage-grid">
           {[
             [
-              'Nagpur Municipal Corporation',
-              'Education Officer → 2 AEOs → 10 Zone Inspectors',
-              '218 schools',
+              'Zilla Parishad, Nagpur',
+              'District education oversight',
+              '842 sample schools',
             ],
             [
-              'Nagpur Zilla Parishad',
-              'Education Officer → 13 BEOs → 96 Cluster Heads',
-              '842 schools',
+              'Block education offices',
+              'Block Education Officers coordinate school reporting',
+              '13 sample blocks',
             ],
             [
-              'Municipal Councils',
-              'Chief Officers → designated education supervisors',
-              '126 schools',
-            ],
-            [
-              'State / Central management',
-              'Separate authorities; district reporting view',
-              '61 schools',
+              'School clusters',
+              'Cluster Heads support schools and verify records',
+              '96 sample clusters',
             ],
           ].map((r) => (
             <div key={r[0]}>
@@ -830,7 +821,7 @@ function SchoolRegister({ open }: { open: (d: Detail) => void }) {
   );
   return (
     <>
-      <PageHead kicker="MASTER DATA" title="District school register">
+      <PageHead kicker="MASTER DATA" title="Zilla Parishad school register">
         <button
           className="outline"
           onClick={() =>
@@ -866,19 +857,19 @@ function SchoolRegister({ open }: { open: (d: Detail) => void }) {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search name, UDISE code, authority..."
+            placeholder="Search name, UDISE code or block…"
           />
         </label>
         <select
-          aria-label="Filter school authority"
+          aria-label="Filter by block"
           value={auth}
           onChange={(e) => setAuth(e.target.value)}
         >
           <option>All</option>
-          <option>NMC</option>
-          <option>Zilla Parishad</option>
-          <option>Municipal Council</option>
-          <option>State Government</option>
+          <option>Hingna</option>
+          <option>Kamptee</option>
+          <option>Parseoni</option>
+          <option>Umred</option>
         </select>
         <select
           aria-label="Filter school level"
@@ -1010,28 +1001,20 @@ function Hierarchy({ open }: { open: (d: Detail) => void }) {
       'Assigned',
     ],
     [
-      'POS-NMC-EO',
-      'Education Officer, NMC',
-      'Urban local authority',
-      'Municipal Commissioner',
-      'NMC — 10 zones, 218 schools',
+      'POS-ZP-EO-S',
+      'Education Officer — Secondary, ZP',
+      'District education',
+      'Chief Executive Officer, ZP',
+      'Participating secondary schools',
       'Assigned',
     ],
     [
-      'POS-NMC-AEO-P',
-      'Assistant Education Officer — Primary',
-      'Urban local authority',
-      'Education Officer, NMC',
-      'NMC primary schools',
+      'POS-BEO-KAM',
+      'Block Education Officer — Kamptee',
+      'Block',
+      'Education Officer — Primary',
+      'Kamptee Block',
       'Assigned',
-    ],
-    [
-      'POS-NMC-ZI-08',
-      'Zone School Inspector — Zone 8',
-      'Zone',
-      'Assistant Education Officer',
-      'NMC Zone 8 — 24 schools',
-      'Additional charge',
     ],
     [
       'POS-ZP-EO-P',
@@ -1080,24 +1063,24 @@ function Hierarchy({ open }: { open: (d: Detail) => void }) {
   const routes: Record<string, string[]> = {
     'Teacher vacancy proposal': [
       'Headmaster verifies vacancy',
-      'Cluster Head / Zone Inspector checks school record',
+      'Cluster Head / Block Education Officer checks school record',
       'Block Education Officer / AEO verifies cadre and roster',
       'Education Officer recommends',
-      'CEO ZP / Municipal Commissioner approves within delegated powers',
+      'Chief Executive Officer, ZP approves within delegated powers',
     ],
     'School infrastructure work': [
       'School Management Committee records need',
       'Headmaster submits estimate request',
-      'Cluster Head / Zone Inspector verifies site',
+      'Cluster Head / Block Education Officer verifies site',
       'BEO / AEO recommends',
       'Education Officer scrutinises',
       'Engineering authority gives technical sanction',
-      'CEO ZP / Municipal Commissioner gives administrative approval',
+      'Chief Executive Officer, ZP gives administrative approval',
     ],
     'Inspection non-compliance': [
       'Inspecting officer records finding',
       'Headmaster submits compliance',
-      'Cluster Head / Zone Inspector verifies',
+      'Cluster Head / Block Education Officer verifies',
       'BEO / AEO disposes or escalates',
       'Education Officer issues district direction',
       'Divisional office receives critical escalation',
@@ -1265,55 +1248,12 @@ function Hierarchy({ open }: { open: (d: Detail) => void }) {
             />
           </div>
           <div className="branch-divider">
-            <span>LOCAL-AREA OPERATING CHAINS</span>
+            <span>ZILLA PARISHAD REPORTING STRUCTURE</span>
           </div>
           <div className="authority-chains">
             <AuthorityChain
-              title="Nagpur Municipal Corporation"
-              subtitle="Urban schools · 10 zones · 218 schools"
-              nodes={[
-                [
-                  'POS-NMC-MC',
-                  'Municipal Commissioner',
-                  'Civic administrative head',
-                  'State Urban Development / Corporation',
-                ],
-                [
-                  'POS-NMC-EO',
-                  'Education Officer, NMC',
-                  'Head of Education Department',
-                  'Municipal Commissioner',
-                ],
-                [
-                  'POS-NMC-AEO',
-                  'Assistant Education Officers',
-                  'Primary and Secondary branches',
-                  'Education Officer',
-                ],
-                [
-                  'POS-NMC-ZI',
-                  'Zone School Inspectors',
-                  'Zones 1–10 · school supervision',
-                  'Assistant Education Officer',
-                ],
-                [
-                  'POS-NMC-HM',
-                  'Headmaster / Principal',
-                  'School administration',
-                  'Zone School Inspector',
-                ],
-                [
-                  'POS-NMC-T',
-                  'Teachers & staff',
-                  'Classroom and school operations',
-                  'Headmaster',
-                ],
-              ]}
-              onOpen={card}
-            />
-            <AuthorityChain
               title="Nagpur Zilla Parishad"
-              subtitle="Rural schools · 13 blocks · 842 schools"
+              subtitle="Illustrative structure · 13 sample blocks · 842 sample schools"
               nodes={[
                 [
                   'POS-ZP-CEO',
@@ -1359,37 +1299,6 @@ function Hierarchy({ open }: { open: (d: Detail) => void }) {
                 ],
                 [
                   'POS-ZP-T',
-                  'Teachers & staff',
-                  'Classroom and school operations',
-                  'Headmaster',
-                ],
-              ]}
-              onOpen={card}
-            />
-            <AuthorityChain
-              title="Municipal Councils / Nagar Panchayats"
-              subtitle="Other urban local bodies · 126 schools"
-              nodes={[
-                [
-                  'POS-MC-CO',
-                  'Chief Officer',
-                  'Local-authority administrative head',
-                  'Directorate of Municipal Administration',
-                ],
-                [
-                  'POS-MC-ES',
-                  'Education Supervisor / designated officer',
-                  'Education establishment and supervision',
-                  'Chief Officer',
-                ],
-                [
-                  'POS-MC-HM',
-                  'Headmaster / Principal',
-                  'School administration',
-                  'Education Supervisor',
-                ],
-                [
-                  'POS-MC-T',
                   'Teachers & staff',
                   'Classroom and school operations',
                   'Headmaster',
@@ -1549,10 +1458,10 @@ function Hierarchy({ open }: { open: (d: Detail) => void }) {
               <tbody>
                 {[
                   [
-                    'DEL/NMC/2026/088',
-                    'Zone Inspector — Zone 8',
-                    'Zone Inspector — Zone 9',
-                    'NMC Zone 8',
+                    'DEL/ZP/2026/088',
+                    'Block Education Officer — Kamptee',
+                    'Block Education Officer — Mouda',
+                    'Kamptee Block',
                     '28 Aug–05 Sep 2026',
                     'Active',
                   ],
@@ -2077,7 +1986,7 @@ function ExecutiveReview({
     [
       'REV/2026/09/03',
       'Overdue safety compliance',
-      'NMC EO / ZP EO',
+      'ZP Education Officer',
       '14 schools',
       'Escalated',
     ],
@@ -2101,7 +2010,7 @@ function ExecutiveReview({
   return (
     <>
       <PageHead
-        kicker="COMMISSIONER'S REVIEW"
+        kicker="CHIEF EXECUTIVE OFFICER REVIEW"
         title="Weekly education review and decision register"
       >
         <button
@@ -2119,7 +2028,7 @@ function ExecutiveReview({
         <div>
           <small>NEXT REVIEW</small>
           <strong>Wednesday, 02 Sep 2026 · 11:00 AM</strong>
-          <span>Commissioner’s Conference Hall</span>
+          <span>Zilla Parishad Meeting Room</span>
         </div>
         <div>
           <b>5</b>
@@ -2136,7 +2045,7 @@ function ExecutiveReview({
         <button
           onClick={() =>
             exportCsv(
-              'commissioner-review-agenda.csv',
+              'zp-executive-review-agenda.csv',
               [
                 'Reference',
                 'Subject',
@@ -2185,7 +2094,7 @@ function ExecutiveReview({
               ['Previous direction', 'Submitted in demonstration record'],
               ['Supporting reports', '3 linked documents'],
             ],
-            note: 'During meeting mode, the commissioner can dictate the decision, assign an officer and set a compliance date.',
+            note: 'During meeting mode, the Chief Executive Officer can record the decision, assign an officer and set a compliance date.',
             action: 'Record decision',
           })
         }
@@ -2199,7 +2108,7 @@ function ExecutiveReview({
         </div>
         {[
           ['Attendance recovery plan — Kuhi', 'BEO Kuhi', 'Complied', '29 Aug'],
-          ['Fire audit — NMC Zone 8', 'Zone Inspector 8', 'Overdue', '28 Aug'],
+          ['Fire audit — Kamptee Block', 'BEO Kamptee', 'Overdue', '28 Aug'],
           [
             'Headmaster charge arrangement',
             'Education Officer — ZP',
@@ -2226,7 +2135,7 @@ function RiskMap({ open }: { open: (d: Detail) => void }) {
     ['Parseoni', 'High', '23', '78.6%', '18'],
     ['Kuhi', 'High', '17', '81.2%', '11'],
     ['Hingna', 'Medium', '12', '89.1%', '7'],
-    ['NMC Zone 8', 'Medium', '24', '94.8%', '9'],
+    ['Kamptee Block', 'Medium', '24', '94.8%', '9'],
     ['Ramtek', 'Low', '15', '92.7%', '4'],
   ];
   const current = regions.find((r) => r[0] === selected)!;
@@ -2331,12 +2240,7 @@ function RiskMap({ open }: { open: (d: Detail) => void }) {
                   ['Schools flagged', current[2]],
                   ['Average attendance', current[3]],
                   ['Open actions', current[4]],
-                  [
-                    'Supervising authority',
-                    current[0].startsWith('NMC')
-                      ? 'NMC Education Officer'
-                      : 'ZP Education Officer',
-                  ],
+                  ['Supervising authority', 'ZP Education Officer'],
                 ],
                 note: 'Production risk scores will retain the contributing indicators, source dates and thresholds.',
                 action: 'Issue area direction',
@@ -2365,7 +2269,7 @@ function EarlyWarning({ open }: { open: (d: Detail) => void }) {
     [
       'EW/2026/1398',
       'Student A-0881',
-      'Class X · NMC School, Zone 8',
+      'Class X · ZP Secondary School, Kamptee',
       'Learning decline',
       '−18% across two assessments',
       'High',
@@ -2381,7 +2285,7 @@ function EarlyWarning({ open }: { open: (d: Detail) => void }) {
     [
       'EW/2026/1355',
       'Student A-0642',
-      'Class VI · Municipal School, Kamptee',
+      'Class VI · ZP Composite School, Kamptee',
       'Entitlement gap',
       'Scholarship document pending',
       'Medium',
@@ -2492,7 +2396,7 @@ function EarlyWarning({ open }: { open: (d: Detail) => void }) {
               ['Risk level', r[5]],
               [
                 'Assigned intervention officer',
-                'Cluster Head / Zone Inspector',
+                'Cluster Head / Block Education Officer',
               ],
               ['Consent and access log', 'Recorded'],
             ],
@@ -2512,7 +2416,7 @@ function Grievances({ open }: { open: (d: Detail) => void }) {
       'GRV/2026/2418',
       'Parent',
       'Denial of textbook entitlement',
-      'NMC Zone 4',
+      'Kalameshwar Block',
       '2 days left',
       'Under inquiry',
     ],
@@ -2536,7 +2440,7 @@ function Grievances({ open }: { open: (d: Detail) => void }) {
       'GRV/2026/2361',
       'Citizen',
       'School boundary encroachment',
-      'Municipal Council, Katol',
+      'Katol Block',
       '6 days left',
       'Assigned',
     ],
@@ -2780,7 +2684,7 @@ function Infrastructure({ open }: { open: (d: Detail) => void }) {
     ],
     [
       'SAFE/2026/302',
-      'NMC High School, Zone 8',
+      'ZP Secondary School, Kamptee',
       'Structural condition',
       'High',
       'Engineer inspection due',
@@ -2796,7 +2700,7 @@ function Infrastructure({ open }: { open: (d: Detail) => void }) {
     ],
     [
       'SAFE/2026/271',
-      'Municipal School, Kamptee',
+      'ZP Composite School, Kamptee',
       'Fire compliance',
       'Medium',
       'Equipment procurement',
@@ -2943,15 +2847,15 @@ function DataGovernance({
       'School identity & enrolment',
       '30 Aug · 23:10',
       'Healthy',
-      '1,247 / 1,247',
+      '842 / 842',
     ],
     [
-      'SRC/NMC',
-      'NMC Education MIS',
-      'Urban schools & staff',
+      'SRC/ZP-STAFF',
+      'ZP staffing register',
+      'School staffing and assignments',
       '31 Aug · 08:45',
       'Healthy',
-      '218 / 218',
+      '842 / 842',
     ],
     [
       'SRC/ZP',
@@ -2967,7 +2871,7 @@ function DataGovernance({
       'Student records',
       '31 Aug · 02:15',
       'Healthy',
-      '2,84,190 records',
+      '1,26,480 records',
     ],
     [
       'SRC/TREASURY',
@@ -3005,7 +2909,11 @@ function DataGovernance({
         <b>14 validation exceptions</b>
       </section>
       <section className="stats">
-        <Stat label="Connected data sources" value="9" note="5 active feeds" />
+        <Stat
+          label="Illustrative data sources"
+          value="5"
+          note="Sample integration scenarios"
+        />
         <Stat
           label="Records validated today"
           value="3,42,881"
@@ -3092,7 +3000,7 @@ function DataGovernance({
           ],
           [
             '09:54:22',
-            'Zone Inspector 8',
+            'BEO Kamptee',
             'Submitted inspection evidence',
             'INS/2026/0818',
           ],

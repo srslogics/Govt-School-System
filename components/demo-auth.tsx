@@ -172,15 +172,15 @@ function LoginScreen({
           <div className="auth-seal">
             <Landmark size={30} />
           </div>
-          <span className="auth-marathi">शिक्षण सेतु</span>
+          <span className="auth-marathi">जिल्हा परिषद, नागपूर</span>
           <h1>District School Administration System</h1>
           <p>Reference preview · Fictional data</p>
           {erpLink}
           <div className="auth-department">
             <Building2 size={17} />
             <span>
-              <strong>District Education Office, Nagpur</strong>
-              <small>Government of Maharashtra</small>
+              <strong>Zilla Parishad Education Department, Nagpur</strong>
+              <small>Independent demonstration</small>
             </span>
           </div>
           <dl className="auth-system-record">
@@ -306,7 +306,7 @@ function LoginScreen({
         </div>
       </section>
       <div className="auth-footer">
-        <span>School Education and Sports Department</span>
+        <span>SS49 D1T1TECH (OPC) PRIVATE LIMITED</span>
         <span>DEMONSTRATION DATA</span>
       </div>
     </main>
